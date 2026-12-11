@@ -17,7 +17,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#13100e);--ink:light-dark(#17120f,#efe8e1);--soft:light-dark(#6b625b,#a99f96);--line:light-dark(#e6dfd8,#2e2722);--bz:light-dark(#8b5a2b,#d4a16a);--deep:#1d1512;--deepink:#f3ece4;--panel:light-dark(#f7f2ec,#1c1714)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -69,7 +70,7 @@ h2{font:400 clamp(34px,4.6vw,52px)/1.05 "Instrument Serif",Georgia,serif;letter-
 <section class="band cover"><div class="wrap">
 <h1>Bruna Dumbrovsky<br><i>Casaes</i></h1>
 <div class="cgrid">
-<figure class="portrait"><img src="img/bruna.webp" alt="Retrato de Bruna Dumbrovsky Casaes sorrindo, de blusa de cetim bronze"><figcaption>Lauro de Freitas, BA · trabalho 100% remoto</figcaption></figure>
+<figure class="portrait"><img src="img/bruna.webp" alt="Retrato de Bruna Dumbrovsky Casaes sorrindo, de blusa de cetim bronze"><figcaption>Bahia, Brasil · trabalho 100% remoto</figcaption></figure>
 <div class="intro">
 <p class="role">Coordenadora de Marketing Sênior que responde pelo resultado do marketing: aquisição, funis, CRM e conteúdo.</p>
 <p>Há 6+ anos faço marketing para infoprodutos e marcas. Hoje respondo por todo o marketing de uma empresa de educação digital duas vezes entre os 25 maiores produtores da Hotmart no mundo, liderando um time multidisciplinar em interface direta com o CEO.</p>
