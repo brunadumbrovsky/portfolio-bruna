@@ -315,7 +315,7 @@ h2{font:400 clamp(34px,4.6vw,52px)/1.05 "Instrument Serif",Georgia,serif;letter-
 <p class="lede" style="color:#cbbfb3">Formada em Marketing pela Universidade Salvador, com Estratégia Digital de Conteúdo pela ESPM e inglês fluente (EF SET C2).</p>
 <div class="fl">
 <div><span>E-mail</span><p>bdumbrovsky@gmail.com</p><button class="copy" id="cp" type="button">Copiar e-mail</button></div>
-<div><span>Telefone e WhatsApp</span><p>(11) 91455-1115</p></div>
+<div><span>Telefone e WhatsApp</span><a href="https://wa.me/5511914551115" target="_blank" rel="noopener">(11) 91455-1115</a></div>
 <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/brunadumbrovsky">linkedin.com/in/brunadumbrovsky</a></div>
 <div><span>Instagram</span><a href="https://www.instagram.com/brunadumbrovsky/">@brunadumbrovsky</a></div>
 </div>
@@ -356,6 +356,23 @@ document.getElementById("ylist").innerHTML=Y.map(y=>`<a href="https://www.youtub
 document.getElementById("strip").innerHTML=S.map(s=>`<a href="${s.u}"><img loading="lazy" src="img/${s.img}.webp" alt=""><p><strong>${s.v}</strong>${s.t}</p></a>`).join("");
 const cp=document.getElementById("cp");
 cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("bdumbrovsky@gmail.com");cp.textContent="E-mail copiado"}catch(e){cp.textContent="Copie o e-mail acima"}});
+}
+</script>
+<style>
+.hub img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(15,11,9,.92);display:none;align-items:center;justify-content:center;padding:max(3vw,12px);cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#f3ece4;color:#1d1512;font:500 22px/1 "Inter Tight",sans-serif;cursor:pointer}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button type="button" id="lbx" aria-label="Fechar">×</button><img id="lbi" alt=""></div>
+<script>
+{
+const lb=document.getElementById("lb"),li=document.getElementById("lbi");
+const close=()=>{lb.classList.remove("on");document.body.style.overflow=""};
+document.querySelectorAll(".hub img").forEach(i=>{i.tabIndex=0;const open=()=>{li.src=i.src;li.alt=i.alt;lb.classList.add("on");document.body.style.overflow="hidden"};i.addEventListener("click",open);i.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
+lb.addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 }
 </script>
 </body>
